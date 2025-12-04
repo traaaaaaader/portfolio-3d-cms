@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --bg-dark: oklch(0.92 0.015 225);
+  --bg: oklch(0.96 0.015 225);
+  --bg-light: oklch(1 0.015 225);
+  --text: oklch(0.15 0.03 225);
+  --text-muted: oklch(0.4 0.03 225);
+  --highlight: oklch(1 0.03 225);
+  --border: oklch(0.6 0.03 225);
+  --border-muted: oklch(0.7 0.03 225);
+  --primary: oklch(0.4 0.1 225);
+  --secondary: oklch(0.4 0.1 45);
+  --danger: oklch(0.5 0.05 30);
+  --warning: oklch(0.5 0.05 100);
+  --success: oklch(0.5 0.05 160);
+  --info: oklch(0.5 0.05 260);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-dark: var(--bg-dark);
+  --color-bg-light: var(--bg-light);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-highlight: oklch(1 0.03 225);
+  --color-border: oklch(0.6 0.03 225);
+  --color-border-muted: oklch(0.7 0.03 225);
+  --color-primary: oklch(0.4 0.1 225);
+  --color-secondary: oklch(0.4 0.1 45);
+  --color-danger: oklch(0.5 0.05 30);
+  --color-warning: oklch(0.5 0.05 100);
+  --color-success: oklch(0.5 0.05 160);
+  --color-info: oklch(0.5 0.05 260);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-dark: oklch(0.1 0.015 225);
+    --bg: oklch(0.15 0.015 225);
+    --bg-light: oklch(0.2 0.015 225);
+    --text: oklch(0.96 0.03 225);
+    --text-muted: oklch(0.76 0.03 225);
+    --highlight: oklch(0.5 0.03 225);
+    --border: oklch(0.4 0.03 225);
+    --border-muted: oklch(0.3 0.03 225);
+    --primary: oklch(0.76 0.1 225);
+    --secondary: oklch(0.76 0.1 45);
+    --danger: oklch(0.7 0.05 30);
+    --warning: oklch(0.7 0.05 100);
+    --success: oklch(0.7 0.05 160);
+    --info: oklch(0.7 0.05 260);
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-bg-light text-text max-w-7xl w-full mx-auto 2xl:px-0 sm:px-20 px-10;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  p {
+    @apply text-2xl mb-4;
+  }
+
+  h1 {
+    @apply leading-20 xl:text-5xl lg:text-4xl sm:text-4xl text-3xl font-bold xl:mb-10 mb-5;
+  }
+
+  section {
+    @apply my-10;
+  }
+}
+
+@layer components {
+  .center {
+    @apply flex justify-center items-center;
+  }
+
+  .image {
+    @apply w-full h-full object-contain;
+  }
+
+  .link {
+    @apply lg:text-2xl md:text-xl text-text-muted hover:text-text transition-colors duration-500 ease-in-out;
+  }
+
+  .link-button {
+    @apply relative overflow-hidden inline-flex w-auto items-center justify-center p-5 rounded-xl shadow-lg hover:shadow-md  shadow-danger hover:shadow-success;
+
+    @apply before:absolute before:right-full before:bottom-full hover:before:bottom-0 hover:before:right-0 before:rounded-xl  before:w-full before:h-full    before:bg-linear-to-br before:from-primary before:via-success before:to-warning before:transition-all before:duration-500 before:-z-10;
+  }
+
+  .edge-fade {
+    @apply relative;
+    @apply [mask-image:linear-gradient(to_right,transparent_0%,black_20%,black_95%,transparent_100%)];
+    @apply [-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_20%,black_95%,transparent_100%)];
+    @apply [mask-repeat:no-repeat];
+    @apply [-webkit-mask-repeat:no-repeat];
+    @apply [mask-size:100%_100%];
+    @apply [-webkit-mask-size:100%_100%];
+  }
+}
