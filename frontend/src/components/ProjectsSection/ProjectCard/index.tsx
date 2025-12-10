@@ -55,8 +55,8 @@ const ProjectCard = ({ src, title, description, href }: ProjectCardProps) => {
           ease: "none",
           scrollTrigger: {
             trigger: card,
-            start: "top bottom",
-            end: "center bottom",
+            start: "top 50%",
+            end: "bottom 110%",
             scrub: 1,
             onUpdate: (self) => {
               allowMove = self.progress === 1;
