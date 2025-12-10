@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const Header = () => {
   return (
-    <header className="center w-full h-20 p-10 my-10 sticky top-0 bg-bg-dark shadow-lg rounded-xl z-100">
+    <header className="center w-full h-20 p-10 my-10 sticky top-10 bg-bg-dark/90 shadow-highlight rounded-xl z-100">
       <div className="center w-full">
         <div>
           <Image

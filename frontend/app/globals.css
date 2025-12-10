@@ -15,6 +15,9 @@
   --warning: oklch(0.5 0.05 100);
   --success: oklch(0.5 0.05 160);
   --info: oklch(0.5 0.05 260);
+
+  --shadow-main: 0 0 10px var(--color-primary),
+    inset 0 0 10px var(--color-primary);
 }
 
 @theme inline {
@@ -34,6 +37,8 @@
   --color-info: oklch(0.5 0.05 260);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --shadow-highlight: var(--shadow-main);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -57,7 +62,7 @@
 
 @layer base {
   body {
-    @apply bg-bg-light text-text max-w-7xl w-full mx-auto 2xl:px-0 sm:px-20 px-10;
+    @apply bg-bg-light text-text max-w-7xl mx-auto;
   }
 
   button {
@@ -69,7 +74,11 @@
   }
 
   h1 {
-    @apply leading-20 xl:text-5xl lg:text-4xl sm:text-4xl text-3xl font-bold xl:mb-10 mb-5;
+    @apply leading-20 xl:text-5xl lg:text-4xl sm:text-3xl text-2xl font-bold xl:mb-10 mb-5;
+  }
+
+  h3 {
+    @apply xl:text-3xl lg:text-2xl sm:text-xl text-lg font-bold xl:mb-5 mb-2 bg-linear-to-r from-info to-warning bg-clip-text text-transparent;
   }
 
   section {
@@ -78,6 +87,10 @@
 }
 
 @layer components {
+  #smooth-content {
+    @apply max-w-7xl mx-auto;
+  }
+
   .center {
     @apply flex justify-center items-center;
   }
@@ -94,6 +107,10 @@
     @apply relative overflow-hidden inline-flex w-auto items-center justify-center p-5 rounded-xl shadow-lg hover:shadow-md  shadow-danger hover:shadow-success;
 
     @apply before:absolute before:right-full before:bottom-full hover:before:bottom-0 hover:before:right-0 before:rounded-xl  before:w-full before:h-full    before:bg-linear-to-br before:from-primary before:via-success before:to-warning before:transition-all before:duration-500 before:-z-10;
+  }
+
+  .card {
+    @apply flex flex-col bg-bg p-10 rounded-xl h-full;
   }
 
   .edge-fade {

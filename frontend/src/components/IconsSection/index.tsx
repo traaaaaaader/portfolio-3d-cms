@@ -1,9 +1,10 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
 import Image from "next/image";
 import { useRef } from "react";
+
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
 
 const icons = [
   "/icons/react.svg",
@@ -44,7 +45,7 @@ const IconsSection = () => {
   });
 
   return (
-    <section className="center overflow-hidden edge-fade">
+    <section data-speed="clamp(1.7)" className="center edge-fade">
       <div ref={containerRef} className="flex gap-10 h-30 w-full">
         {icons.map((icon) => (
           <div

@@ -87,7 +87,7 @@ const HeroSection = () => {
   );
 
   return (
-    <section className="center lg:flex-row flex-col-reverse lg:min-h-[calc(100vh-240px)] h-full">
+    <section className="center lg:flex-row flex-col-reverse lg:min-h-screen h-full">
       <div className="flex-1 flex flex-col justify-start">
         <h1 className="center lg:justify-start gap-3">
           <div ref={containerRef} className="overflow-hidden h-20 relative">
