@@ -2,16 +2,26 @@
 
 import HeroSection from "@/src/components/HeroSection";
 import IconsSection from "@/src/components/IconsSection";
+import ProjectsSection from "@/src/components/ProjectsSection";
+import ExperienceSection from "@/src/components/ExperienceSection";
 
+import { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import ScrollSmoother from "@/src/libs/gsap/ScrollSmoother";
-import ScrollTrigger from "@/src/libs/gsap/ScrollTrigger";
-import { useRef } from "react";
-import ProjectsSection from "../src/components/ProjectsSection";
-import ExperienceSection from "../src/components/ExperienceSection";
 
-gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+import { ScrollSmoother } from "gsap/dist/ScrollSmoother";
+import { SplitText } from "gsap/dist/SplitText";
+import { Observer } from "gsap/dist/Observer";
+import { ScrollToPlugin } from "gsap/dist/ScrollToPlugin";
+
+gsap.registerPlugin(
+  ScrollTrigger,
+  ScrollSmoother,
+  SplitText,
+  Observer,
+  ScrollToPlugin
+);
 
 export default function Home() {
   const containerRef = useRef(null);

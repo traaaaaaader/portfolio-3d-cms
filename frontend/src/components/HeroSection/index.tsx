@@ -1,24 +1,29 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
-import { gsap } from "gsap";
-import { useGSAP } from "@gsap/react";
 import { CircleArrowDown } from "lucide-react";
 
-import SplitText from "@/src/libs/gsap/SplitText";
-import Observer from "@/src/libs/gsap/Observer";
+import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(SplitText, Observer);
+import { SplitText } from "gsap/dist/SplitText";
+import { Observer } from "gsap/dist/Observer";
+import { ScrollSmoother } from "gsap/dist/ScrollSmoother";
+
+import { Canvas } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
+
+import { Room } from "./HeroModel/Room";
+import HeroLights from "./HeroModel/HeroLights";
 
 const words = ["Fullstack", "Frontend", "Backend"];
 
 const HeroSection = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const wordsRef = useRef(null);
-  const splitRef = useRef(null);
+  const wordsRef = useRef<HTMLDivElement>(null);
+  const splitRef = useRef<HTMLParagraphElement>(null);
 
-  const buttonRef = useRef<HTMLAnchorElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const arrowRef = useRef<SVGSVGElement>(null);
 
   useGSAP(
@@ -38,18 +43,17 @@ const HeroSection = () => {
         ease: "power2.inOut",
       });
 
-      if (!splitRef.current) return;
-
-      const split = new SplitText(splitRef.current, {
-        type: "words, chars",
-      });
-      gsap.from(split.chars, {
-        x: 100,
-        y: -10,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.05,
-        ease: "power4",
+      SplitText.create(splitRef.current, {
+        type: "chars",
+        onSplit: (self) => {
+          return gsap.from(self.chars, {
+            x: 100,
+            y: -10,
+            autoAlpha: 0,
+            duration: 1,
+            stagger: 0.05,
+          });
+        },
       });
 
       if (!buttonRef.current || !arrowRef.current) return;
@@ -83,12 +87,22 @@ const HeroSection = () => {
         },
       });
     },
-    { scope: containerRef }
+    { scope: containerRef, revertOnUpdate: true }
   );
 
+  const handleScrollTo = (target: string) => {
+    const smoother = ScrollSmoother.get();
+    if (smoother) {
+      smoother.scrollTo(target, true, "top 160px");
+    }
+  };
+
   return (
-    <section className="center lg:flex-row flex-col-reverse lg:min-h-screen h-full">
-      <div className="flex-1 flex flex-col justify-start">
+    <section
+      id="hero"
+      className="center lg:flex-row flex-col gap-10 min-h-screen h-full"
+    >
+      <div className="flex-1 flex flex-col justify-start not-lg:mt-30">
         <h1 className="center lg:justify-start gap-3">
           <div ref={containerRef} className="overflow-hidden h-20 relative">
             <div ref={wordsRef} className="flex flex-col">
@@ -111,25 +125,36 @@ const HeroSection = () => {
           которые работают быстро, выглядят современно и понятны пользователям.
         </p>
         <div>
-          <Link
-            href={"#projects"}
+          <button
             ref={buttonRef}
-            className="gradient link-button link gap-4 "
+            className="gradient link-button link gap-4"
+            onClick={() => {
+              handleScrollTo("#projects");
+            }}
           >
             Посмотреть работы
             <CircleArrowDown ref={arrowRef} size={32} />
-          </Link>
+          </button>
         </div>
       </div>
-      <div className="flex-1">
-        {/* <Image
-          src={""}
-          alt="Logo"
-          width={50}
-          height={50}
-          loading="lazy"
-          className="image"
-        /> */}
+      <div className="flex-1 center w-full aspect-square">
+        <Canvas
+          camera={{ position: [0, 0, 0], fov: 45 }}
+          className="flex-1 w-full h-full cursor-grab :cursor-grabbing"
+        >
+          <OrbitControls
+            minDistance={30}
+            maxDistance={40}
+            minPolarAngle={Math.PI / 4}
+            maxPolarAngle={Math.PI / 2}
+            minAzimuthAngle={-Math.PI / 4}
+            maxAzimuthAngle={Math.PI / 4}
+          />
+          <HeroLights />
+          <group position={[0, -4, 0]} rotation={[0, -Math.PI / 4, 0]}>
+            <Room />
+          </group>
+        </Canvas>
       </div>
     </section>
   );

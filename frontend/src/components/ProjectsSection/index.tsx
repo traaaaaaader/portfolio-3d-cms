@@ -26,7 +26,7 @@ const projects = [
 
 const ProjectsSection = () => {
   return (
-    <section className="grid md:grid-cols-2 grid-cols-1 gap-10">
+    <section id="projects" className="grid md:grid-cols-2 grid-cols-1 gap-10">
       {projects.map((project) => (
         <ProjectCard key={project.href} {...project} />
       ))}

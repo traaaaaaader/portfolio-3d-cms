@@ -82,7 +82,7 @@
   }
 
   section {
-    @apply my-10;
+    @apply my-10 not-lg:p-10;
   }
 }
 
@@ -93,10 +93,6 @@
 
   .center {
     @apply flex justify-center items-center;
-  }
-
-  .image {
-    @apply w-full h-full object-contain;
   }
 
   .link {

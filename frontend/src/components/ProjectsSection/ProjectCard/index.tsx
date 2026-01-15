@@ -2,27 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRef } from "react";
 
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import { useRef } from "react";
 
-import Observer from "@/src/libs/gsap/Observer";
-import ScrollTrigger from "@/src/libs/gsap/ScrollTrigger";
-
-gsap.registerPlugin(Observer, ScrollTrigger);
-
-interface ObserverSelf {
-  x: number;
-  y: number;
-  deltaX: number;
-  deltaY: number;
-  velocityX: number;
-  velocityY: number;
-  isDragging: boolean;
-  target: Element;
-  event: Event;
-}
+import { Observer } from "gsap/dist/Observer";
 
 interface ProjectCardProps {
   src: string;
@@ -55,8 +40,8 @@ const ProjectCard = ({ src, title, description, href }: ProjectCardProps) => {
           ease: "none",
           scrollTrigger: {
             trigger: card,
-            start: "top 50%",
-            end: "bottom 110%",
+            start: "top 70%",
+            end: "bottom 150%",
             scrub: 1,
             onUpdate: (self) => {
               allowMove = self.progress === 1;
@@ -68,11 +53,11 @@ const ProjectCard = ({ src, title, description, href }: ProjectCardProps) => {
       Observer.create({
         target: card,
         type: "pointer,touch",
-        onMove: (self: ObserverSelf) => {
+        onMove: (self) => {
           if (!allowMove) return;
           const rect = card.getBoundingClientRect();
-          const x = self.x - rect.left;
-          const y = self.y - rect.top;
+          const x = self.x ? self.x - rect.left : rect.left;
+          const y = self.y ? self.y - rect.top : rect.top;
 
           const rotationX = ((y - rect.height / 2) / rect.height) * 5;
           const rotationY = ((x - rect.width / 2) / rect.width) * -5;

@@ -4,11 +4,17 @@ interface ExperienceCardProps {
   title: string;
   date: string;
   description: string[];
+  side: "left" | "right";
 }
 
-const ExperienceCard = ({ title, date, description }: ExperienceCardProps) => {
+const ExperienceCard = ({
+  title,
+  date,
+  description,
+  side,
+}: ExperienceCardProps) => {
   return (
-    <div className="card shadow-highlight gap-2">
+    <div className="card shadow-highlight gap-2" data-side={side}>
       <h3>{title}</h3>
       <span className="flex gap-2 text-text-muted text-md">
         <Calendar />
